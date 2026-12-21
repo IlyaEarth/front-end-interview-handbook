@@ -1,3 +1,5 @@
 .DS_Store
 .verify-textbook/
 node_modules/
+**/.vitepress/dist/
+**/.vitepress/cache/
