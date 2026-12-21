@@ -16,7 +16,7 @@
 
 ### Часть 1. Ядро JavaScript и функции высшего порядка (70 задач)
 1. **[Замыкания и области видимости](01-js-core/closures.md)** — лексическое окружение, цепочка scope, инкапсуляция, утечки в замыканиях, асинхронный мьютекс.
-2. **Контекст `this`, `call`, `apply`, `bind`** — 4 правила определения `this`, стрелочные функции, потеря контекста, полифиллы.
+2. **[Контекст `this`, `call`, `apply`, `bind`](01-js-core/this.md)** — 4 правила определения `this`, стрелочные функции, потеря контекста, полифиллы.
 3. **Прототипы и наследование** — `[[Prototype]]`, цепочка прототипов, `class` и `extends`, `Object.create`.
 4. **Event Loop, микро- и макрозадачи** — Call Stack, очереди задач, рендер браузера, порядок выполнения `async/await`.
 5. **Промисы, `async/await` и обработка ошибок** — состояния промисов, цепочки, `Promise.all/allSettled/any/race`, `try/catch`.
@@ -24,41 +24,41 @@
 7. **Каррирование, композиция и полифиллы** — HOF, `pipe`/`compose`, полифиллы `bind`, `map`, `reduce`, `Promise.all`.
 
 ### Часть 2. Объекты, память, браузер и производительность (70 задач)
-8. **Глубокое копирование и сравнение объектов** — `structuredClone`, циклические ссылки, `Object.is`, глубокое сравнение.
-9. **Итераторы, генераторы и `Symbol`** — протоколы итерации, ленивые вычисления, `yield*`, встроенные символы.
-10. **`Proxy` и `Reflect`** — перехват операций, валидация, реактивность, ловушки (traps).
-11. **`WeakMap`, `WeakSet` и утечки памяти** — сборка мусора, слабые ссылки, `FinalizationRegistry`, диагностика утечек.
-12. **DOM: события, всплытие, перехват и делегирование** — фазы событий, `stopPropagation`, `preventDefault`, `closest`.
-13. **Модули: ESM и CommonJS** — статический и динамический `import`, `require`, циклические зависимости, tree shaking.
-14. **Производительность и работа с большими данными** — чанкинг, Web Workers, виртуализация, `requestIdleCallback`.
+8. **[Глубокое копирование и сравнение объектов](05-browser-performance/deep-clone.md)** — `structuredClone`, циклические ссылки, `Object.is`, глубокое сравнение.
+9. **[Итераторы, генераторы и `Symbol`](05-browser-performance/iterators-generators.md)** — протоколы итерации, ленивые вычисления, `yield*`, встроенные символы.
+10. **[`Proxy` и `Reflect`](05-browser-performance/proxy-reflect.md)** — перехват операций, валидация, реактивность, ловушки (traps).
+11. **[`WeakMap`, `WeakSet` и утечки памяти](05-browser-performance/weakmap-memory.md)** — сборка мусора, слабые ссылки, `FinalizationRegistry`, диагностика утечек.
+12. **[DOM: события, всплытие, перехват и делегирование](05-browser-performance/dom-events.md)** — фазы событий, `stopPropagation`, `preventDefault`, `closest`.
+13. **[Модули: ESM и CommonJS](05-browser-performance/modules.md)** — статический и динамический `import`, `require`, циклические зависимости, tree shaking.
+14. **[Производительность и работа с большими данными](05-browser-performance/performance-big-data.md)** — чанкинг, Web Workers, виртуализация, `requestIdleCallback`.
 
 ### Часть 3. Алгоритмы на массивах, строках и структурах данных (40 задач)
 > Базовый разбор 37 задач из репозитория уже доступен в [каталоге алгоритмов по темам](04-algorithms/topics.md). В практический курс входят **новые** задачи:
-15. **Массивы, хеш-таблицы и полифиллы массивов** — `Map`/`Set`, частотный анализ, `myMap`/`myReduce`.
-16. **Два указателя и скользящее окно** — in-place алгоритмы, префиксные суммы, окна фиксированной и переменной ширины.
-17. **Строки, стек и вложенность** — парсинг, баланс скобок, выражения, обход вложенных структур.
-18. **Сортировки, рекурсия и динамическое программирование** — QuickSort/MergeSort, мемоизация, базовые задачи ДП.
+15. **[Массивы, хеш-таблицы и полифиллы массивов](04-algorithms/arrays-hash-practice.md)** — `Map`/`Set`, частотный анализ, `myFlatMap`, `groupBy`.
+16. **[Два указателя и скользящее окно](04-algorithms/pointers-window-practice.md)** — in-place алгоритмы, `minWindow`, ловушка для воды.
+17. **[Строки, стек и вложенность](04-algorithms/strings-stack-practice.md)** — парсинг выражений, баланс скобок, монотонный стек.
+18. **[Сортировки, рекурсия и динамическое программирование](04-algorithms/sorting-dp-practice.md)** — QuickSort/MergeSort, QuickSelect, базовые задачи ДП.
 
-### Часть 4. Юзкейсы и практические приёмы (9 реальных кейсов)
+### Часть 4. Юзкейсы и практические приёмы ([9 реальных кейсов →](08-use-cases/README.md))
 - **Защита UI и сети:** защита от двойного клика, защита от повторной отправки формы, отмена устаревших запросов и race condition.
 - **Поиск и навигация:** поиск с задержкой при вводе (debounce), ленивая загрузка и бесконечный скролл.
 - **Оптимизация и архитектура:** кеширование (мемоизация), retry с экспоненциальной задержкой, ограничение параллельных запросов, Event Emitter / Pub-Sub.
 
-### Часть 5. Паттерны проектирования в JavaScript (11 паттернов, 44 задачи)
+### Часть 5. Паттерны проектирования в JavaScript ([11 паттернов, 44 задачи →](09-design-patterns/README.md))
 - **Создание объектов:** Module, Singleton, Factory.
 - **Связь компонентов:** Observer, Pub/Sub, Mediator.
 - **Гибкость поведения:** Strategy, Decorator, Proxy, Command, Iterator.
 
-### Часть 6. React для собеседований (10 разделов, 100+ задач и 3 юзкейса)
-- **Основы:** JSX, Virtual DOM, reconciliation и `key`; жизненный цикл и `useEffect`.
-- **Хуки:** `useState`, `useRef`, `useReducer`, `useMemo`, `useCallback`, `useContext`; кастомные хуки.
-- **UI и данные:** управляемые/неуправляемые компоненты, формы и списки; Context, обзор Redux и Zustand.
-- **Продакшен:** мемоизация (`React.memo`), оптимизация рендеров, Error Boundaries, `Suspense` и `lazy`.
-- **Паттерны и кейсы:** HOC, Render Props, Compound Components; защита от двойного клика, debounce-поиск и отмена запроса в `useEffect`.
+### Часть 6. React для собеседований ([100 задач и 3 юзкейса →](10-react/README.md))
+- **Основы:** [JSX, Virtual DOM, reconciliation и `key`](10-react/01-jsx-reconciliation.md); [жизненный цикл и `useEffect`](10-react/02-use-effect.md).
+- **Хуки:** [`useState`, `useRef`, `useReducer`](10-react/03-state-hooks.md); [`useMemo`, `useCallback`, `useContext`](10-react/04-memo-context.md); [кастомные хуки](10-react/05-custom-hooks.md).
+- **UI и данные:** [формы и списки](10-react/06-forms-lists.md); [Context, обзор Redux и Zustand](10-react/07-state-management.md).
+- **Продакшен:** [оптимизация рендеров](10-react/08-performance.md); [Error Boundaries, `Suspense` и `lazy`](10-react/09-error-suspense.md).
+- **Паттерны и кейсы:** [HOC, Render Props, Compound Components](10-react/10-patterns.md); [двойной клик, debounce-поиск и отмена в `useEffect`](10-react/11-use-cases.md).
 
 ### Часть 7. Самопроверка и подготовка к интервью
 - [07. Тренировочное собеседование](07-mock-interview/README.md) — 31 вопрос и 10 задач на время.
-- **Вопросы для самопроверки и частые вопросы на собеседовании** — сборник с краткими ответами.
+- **[Вопросы для самопроверки и частые вопросы на собеседовании](11-faq/README.md)** — 44 вопроса с краткими ответами по всем темам.
 - [Общий трекер прогресса](tracker.md).
 
 ---

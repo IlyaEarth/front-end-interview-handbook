@@ -253,24 +253,28 @@ console.log('script end');
 <summary>Что выведет <code>console.log(typeof null)</code> и как правильно проверить, что значение — непустой объект?</summary>
 
 `'object'`. Проверка: `value !== null && typeof value === 'object'`. Для массива дополнительно исключают через `!Array.isArray(value)`.
+
 </details>
 
 <details>
 <summary>Чем <code>let</code> отличается от <code>var</code> при создании замыканий внутри цикла <code>for</code>?</summary>
 
 `var` создаёт одну переменную на всю функцию, поэтому все таймеры видят её финальное значение. `let` создаёт отдельную привязку на каждой итерации, поэтому каждый таймер получает своё значение счётчика.
+
 </details>
 
 <details>
 <summary>Что вернёт <code>a.foo.bind(b).bind(c)()</code>, если в <code>a.foo</code> выводится <code>this.name</code>, а в <code>b.name = 'b'</code>, <code>c.name = 'c'</code>? Почему?</summary>
 
 `'b'`. Метод `bind` возвращает экзотическую функцию (Bound Function), у которой целевой контекст фиксируется при первом вызове `bind` и не может быть изменён повторным `bind`, `call` или `apply`.
+
 </details>
 
 <details>
 <summary>Выведется ли что-то после <code>resolve(1); resolve(2);</code> внутри <code>new Promise</code>?</summary>
 
 Промис переходит из `pending` в `fulfilled` только один раз. Повторный `resolve(2)` игнорируется. При этом синхронный код внутри executor-функции продолжает выполняться до конца, а `.then` вызовется один раз со значением `1`.
+
 </details>
 
 ---
