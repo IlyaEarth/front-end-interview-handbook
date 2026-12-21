@@ -25,7 +25,7 @@ for (const file of findReadmes(rootDir)) {
   rewrites[file] = file.replace(/README\.md$/, 'index.md');
 }
 
-export default withMermaid(
+const config = withMermaid(
   defineConfig({
     title: 'Front-End Interview Handbook',
     description: 'Учебник и практические задачи для подготовки к собеседованиям Front-End разработчика (JS / TS)',
@@ -34,6 +34,19 @@ export default withMermaid(
     cleanUrls: true,
     lastUpdated: true,
     rewrites,
+
+    vite: {
+      optimizeDeps: {
+        include: [
+          'fastdom',
+          'fastdom/extensions/fastdom-promised.js',
+          'cytoscape-fcose',
+        ],
+      },
+      ssr: {
+        noExternal: ['fastdom'],
+      },
+    },
 
     head: [
       ['meta', { name: 'theme-color', content: '#3b82f6' }],
@@ -44,8 +57,8 @@ export default withMermaid(
       siteTitle: 'Front-End Handbook',
 
       nav: [
-        { text: 'Главная', link: '/' },
-        { text: 'Процесс подготовки', link: '/00-process/' },
+        { text: 'Оглавление и планы', link: '/' },
+        { text: 'Общий трекер', link: '/tracker' },
         { text: 'Алгоритмы по темам', link: '/04-algorithms/topics' },
         { text: 'Клиника багов', link: '/06-bug-clinic/' },
         { text: 'Mock-интервью', link: '/07-mock-interview/' },
@@ -55,12 +68,21 @@ export default withMermaid(
         {
           text: 'Начало работы',
           items: [
-            { text: 'О учебнике', link: '/' },
+            { text: 'Оглавление и планы (2/4/8 нед.)', link: '/' },
+            { text: 'Общий трекер прогресса', link: '/tracker' },
             { text: '00. Процесс подготовки', link: '/00-process/' },
           ],
         },
         {
-          text: 'Технические главы',
+          text: 'Часть 1. Ядро JS и функции',
+          collapsed: false,
+          items: [
+            { text: 'Тема 1. Замыкания и области видимости', link: '/01-js-core/closures' },
+          ],
+        },
+        {
+          text: 'Базовый курс (конспекты)',
+          collapsed: true,
           items: [
             { text: '01. Ядро JavaScript', link: '/01-js-core/' },
             { text: '02. Паттерны работы с функциями', link: '/02-functions-patterns/' },
@@ -127,3 +149,14 @@ export default withMermaid(
     },
   })
 );
+
+// vitepress-plugin-mermaid добавляет 'debug' в optimizeDeps.include,
+// хотя в mermaid v11 этот пакет удалён. Из-за него оптимизатор Vite падает,
+// и CommonJS-модуль fastdom не преобразуется в ESM.
+if (config.vite?.optimizeDeps?.include) {
+  config.vite.optimizeDeps.include = config.vite.optimizeDeps.include.filter(
+    (dep) => dep !== 'debug'
+  );
+}
+
+export default config;
